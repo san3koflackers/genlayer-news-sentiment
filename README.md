@@ -1,5 +1,7 @@
 # genlayer-news-sentiment
 
+Live app: https://san3koflackers.github.io/genlayer-news-sentiment/ (frontend in `frontend/`, Pages build in `docs/`)
+
 Topic sentiment tracker Intelligent Contract for GenLayer Bradbury Testnet (chain 4221).
 
 Instead of storing only the latest classification, this contract tracks topics

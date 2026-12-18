@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NewsSentiment — GenLayer Bradbury</title>
+<meta name="description" content="Track sentiment toward a topic: queue source articles and let GenLayer validators classify each one with an LLM under the equivalence principle." />
+<link rel="icon" href="./assets/logo-D07fXzTL.png" />
+  <script type="module" crossorigin src="./assets/index-D_GG5aC7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-XhX6vKaU.css">
+</head>
+<body>
+<header>
+  <img src="./assets/logo-D07fXzTL.png" alt="NewsSentiment logo" width="48" height="48" />
+  <div>
+    <h1>NewsSentiment</h1>
+    <p>Topic sentiment tracker on GenLayer Bradbury Testnet (chain 4221)</p>
+  </div>
+  <button id="connect">Connect wallet</button>
+</header>
+
+<p class="contract">Contract <a id="contractLink" target="_blank" rel="noreferrer"></a> · test GEN only, no real funds</p>
+<p id="wallet" class="muted">Wallet not connected. Reads work without a wallet; writes need one.</p>
+
+<section>
+  <h2>Tracker stats</h2>
+  <div id="stats" class="grid">Loading from contract…</div>
+  <button id="refreshStats">Refresh</button>
+</section>
+
+<section>
+  <h2>Look up a topic</h2>
+  <form id="lookupForm">
+    <label>Topic ID <input id="lookupId" type="number" min="0" value="0" required /></label>
+    <button type="submit">Read topic</button>
+  </form>
+  <div id="topicOut" class="card muted">No topic loaded yet.</div>
+  <div id="sourcesOut"></div>
+</section>
+
+<section>
+  <h2>1 · Create a topic</h2>
+  <form id="createForm">
+    <label>Topic name (2–120 chars)
+      <input id="topicName" minlength="2" maxlength="120" required placeholder="e.g. GenLayer Bradbury testnet" />
+    </label>
+    <button type="submit">Create topic</button>
+  </form>
+</section>
+
+<section>
+  <h2>2 · Add a source</h2>
+  <form id="sourceForm">
+    <label>Topic ID <input id="sourceTopicId" type="number" min="0" required /></label>
+    <label>Source URL <input id="sourceUrl" type="url" maxlength="500" required placeholder="https://…" /></label>
+    <button type="submit">Add source</button>
+  </form>
+  <p class="muted">Up to 50 sources per topic; duplicate URLs for the same topic are rejected on-chain.</p>
+</section>
+
+<section>
+  <h2>3 · Process next source</h2>
+  <form id="processForm">
+    <label>Topic ID <input id="processTopicId" type="number" min="0" required /></label>
+    <button type="submit">Process next source</button>
+  </form>
+  <p class="muted">Processing fetches the next queued page and asks an LLM for POSITIVE / NEGATIVE / NEUTRAL plus WEAK / STRONG toward the topic, checked by validators under the equivalence principle. The result is stored on that source and folded into the topic trend.</p>
+</section>
+
+<section>
+  <h2>Pause / resume a topic</h2>
+  <form id="pauseForm">
+    <label>Topic ID <input id="pauseTopicId" type="number" min="0" required /></label>
+    <label>Action
+      <select id="pauseAction">
+        <option value="true">Pause topic</option>
+        <option value="false">Resume topic</option>
+      </select>
+    </label>
+    <button type="submit">Set topic paused</button>
+  </form>
+  <p class="muted">Topic creator or contract owner only.</p>
+</section>
+
+<section>
+  <h2>Transaction status</h2>
+  <div id="txOut" class="card muted">No transaction sent from this page yet.</div>
+</section>
+
+<footer>
+  <p>Open source: <a href="https://github.com/san3koflackers/genlayer-news-sentiment" target="_blank" rel="noreferrer">github.com/san3koflackers/genlayer-news-sentiment</a></p>
+</footer>
+</body>
+</html>
