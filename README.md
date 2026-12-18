@@ -34,3 +34,5 @@ v3 (explicit storage import fix, logic unchanged):
 - Live test: create_topic 0xebb8e86ff60c94e538bbd75ca4072627ae5ce813d5208a61f3a0f7ea0e8d3183,
   add_source 0x8e3100149266cb8c16f4ec5222fa34bb75367e138026ebbc3ce4fafe94040859
   (ACCEPTED / MAJORITY_AGREE); process_next_source 0x078e6f546b2c6545f41cc54579a240ed6d96929aa59f6bdd6859a8ddcac13147
+  process_next_source retry 0x555f0041a1ccfa1de7cca88ec93d8dc73f096f8713d69982ec893fec50cf3379
+  (ACCEPTED / MAJORITY_AGREE; first attempt hit LEADER_TIMEOUT)
