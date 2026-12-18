@@ -3,6 +3,7 @@
 
 import genlayer as gl
 from genlayer.types import *
+from genlayer.storage import TreeMap, allow as allow_storage
 from dataclasses import dataclass
 
 

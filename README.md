@@ -27,3 +27,10 @@ Deployed on GenLayer Bradbury Testnet (chain 4221):
   add_source 0x7ab828591182b80d0767959f4cf54327671a92c6f6c0ceef63779b723d4503e9,
   process_next_source 0x51b910458b8b833039a23b473a97d494c3531fbcf21019a410e83f63fbf6b216
   (all ACCEPTED / MAJORITY_AGREE)
+
+v3 (explicit storage import fix, logic unchanged):
+- Contract v3: 0xcC15eb0F95a7de402837A2B4442fA57Cfe91AF07
+- Deployment tx: 0x0c208ebc831210dc8c6512e75763fed64b31359768f74938e14165765f733866
+- Live test: create_topic 0xebb8e86ff60c94e538bbd75ca4072627ae5ce813d5208a61f3a0f7ea0e8d3183,
+  add_source 0x8e3100149266cb8c16f4ec5222fa34bb75367e138026ebbc3ce4fafe94040859
+  (ACCEPTED / MAJORITY_AGREE); process_next_source 0x078e6f546b2c6545f41cc54579a240ed6d96929aa59f6bdd6859a8ddcac13147
